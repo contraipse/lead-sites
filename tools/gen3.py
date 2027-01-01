@@ -233,8 +233,10 @@ IMGDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "img")
 EXTRA = {  # more Unsplash free-licence photos, self-hosted: kind -> (unsplash id, en alt, es alt)
  "el-paso-forklift-repair": {"area": ("1621483074668-8b3df8586ec3", "Downtown El Paso seen from a hillside", "El centro de El Paso visto desde una loma"),
                              "work": ("1628222274353-0f7c1adf8d21", "Mechanic's hands working on an engine", "Manos de un mecánico trabajando en un motor")},
- "el-paso-grease-trap-cleaning": {"area": ("1654225750669-5b914cad1cf5", "El Paso with the Franklin Mountains behind it", "El Paso con las montañas Franklin al fondo")},
- "mcallen-dryer-vent-cleaning": {"work": ("1625148230889-8195e85aae6b", "Technician with a tool belt and ladder", "Técnico con cinturón de herramientas y escalera")},
+ "el-paso-grease-trap-cleaning": {"area": ("1654225750669-5b914cad1cf5", "El Paso with the Franklin Mountains behind it", "El Paso con las montañas Franklin al fondo"),
+                                  "work": ("", "Vacuum hose pumping out an in-floor grease trap in a commercial kitchen", "Manguera de vacío bombeando una trampa de grasa en el piso de una cocina comercial")},  # supplied by the owner
+ "mcallen-dryer-vent-cleaning": {"area": ("", "Aerial view of McAllen, Texas at sunset", "Vista aérea de McAllen, Texas al atardecer"),  # supplied by the owner
+                                 "work": ("1625148230889-8195e85aae6b", "Technician with a tool belt and ladder", "Técnico con cinturón de herramientas y escalera")},
 }
 def extra_src(slug, root):
     out = {}
