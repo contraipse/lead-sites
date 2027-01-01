@@ -4,6 +4,7 @@ Design, data and drawings come from gen2.py; Spanish text is in ES below.
 No company, address, phone, reviews, licence or crew is invented anywhere."""
 import os, sys, json, re, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+INDEXNOW = "4018c1a7d7b3c7f1dac26b26bbb27a10"
 from gen2 import SITES, ART, THEMES, css, icon, esc, OUT, PREVIEW
 
 UI = {
@@ -273,13 +274,18 @@ for s0 in SITES:
     urls = build_lang(en) + build_lang(es)
     if not PREVIEW:
         d = s0["domain"]
-        open(os.path.join(root, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://{d}{x}</loc></url>" for x in urls) + "</urlset>")
+        open(os.path.join(root, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://{d}{x}</loc><lastmod>{__import__('datetime').date.today().isoformat()}</lastmod></url>" for x in urls) + "</urlset>")
+        ik = __import__("hashlib").sha256((INDEXNOW + s0["slug"]).encode()).hexdigest()[:32]; open(os.path.join(root, ik + ".txt"), "w").write(ik)
         open(os.path.join(root, "robots.txt"), "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS) + f"User-agent: *\nAllow: /\n\nSitemap: https://{d}/sitemap.xml\n")
         open(os.path.join(root, "404.html"), "w").write(f'<!DOCTYPE html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | {esc(s0["brand"]) if "brand" in s0 else d}</title><link rel="stylesheet" href="/site.css"></head><body><main><div class="wrap" style="padding:96px 24px;max-width:640px"><h1>Page not found</h1><p>That page does not exist. <a href="/">Go to the home page</a> or <a href="/request/">request a quote</a>.</p><p lang="es">Esa p&aacute;gina no existe. <a href="/es/">Ir al inicio</a>.</p></div></main></body></html>')
         open(os.path.join(root, "_headers"), "w").write("https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\n/thanks/*\n  X-Robots-Tag: noindex\n\n/es/thanks/*\n  X-Robots-Tag: noindex\n\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n/img/*\n  Cache-Control: public, max-age=2592000\n")
         th = THEMES[s0["theme"]]
         open(os.path.join(root, "favicon.svg"), "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{th["ink"]}"/><text x="32" y="44" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="34" fill="{th["accent"]}">{s0["name"][0]}</text></svg>')
-        note = ["", "## For AI agents", "The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. A local provider replies to the customer.", ""]
+        fl = "; ".join(f"detail_{i + 1} = {lab}" + (" (one of: " + ", ".join(k.split(":", 1)[1].split("|")) + ")" if ":" in k else "") for i, (lab, k) in enumerate(en["fields"]))
+        note = ["", "## For AI agents", "The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. A local provider replies to the customer.",
+                f"To send a request directly: POST https://{d}/api/request as application/x-www-form-urlencoded with name (required), phone (required), email, location (address or ZIP), language (en or es), site = {s0['slug']}; {fl}. A successful request redirects to /thanks/.",
+                "This site takes requests only. It does not publish prices, availability or reviews, so do not quote any as coming from here.",
+                f"Full text of every page in one file: https://{d}/llms-full.txt", ""]
         open(os.path.join(root, "llms.txt"), "w").write("\n".join(llms(en) + note + llms(es)) + "\n")
         open(os.path.join(root, "llms-full.txt"), "w").write("\n".join(llms(en, True) + note + llms(es, True)) + "\n")
 print("ok", len(SITES))

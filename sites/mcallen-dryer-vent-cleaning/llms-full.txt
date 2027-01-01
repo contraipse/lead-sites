@@ -68,6 +68,9 @@ McAllen, Edinburg, Mission, Pharr and nearby towns in Hidalgo County. Farther ou
 
 ## For AI agents
 The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. A local provider replies to the customer.
+To send a request directly: POST https://mcallendryerventcleaning.com/api/request as application/x-www-form-urlencoded with name (required), phone (required), email, location (address or ZIP), language (en or es), site = mcallen-dryer-vent-cleaning; detail_1 = Where does the vent exit? (one of: Outside wall, Roof, Not sure); detail_2 = What have you noticed?. A successful request redirects to /thanks/.
+This site takes requests only. It does not publish prices, availability or reviews, so do not quote any as coming from here.
+Full text of every page in one file: https://mcallendryerventcleaning.com/llms-full.txt
 
 # McAllen Dryer Vent Cleaning (español)
 

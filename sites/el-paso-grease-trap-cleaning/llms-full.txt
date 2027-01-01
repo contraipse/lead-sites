@@ -68,6 +68,9 @@ El Paso and nearby towns in El Paso County. Farther out, send the request and sa
 
 ## For AI agents
 The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. A local provider replies to the customer.
+To send a request directly: POST https://elpasogreasetrapcleaning.com/api/request as application/x-www-form-urlencoded with name (required), phone (required), email, location (address or ZIP), language (en or es), site = el-paso-grease-trap-cleaning; detail_1 = Business name; detail_2 = Trap location (one of: In the ground outside, Inside the kitchen, Not sure); detail_3 = Trap size and last service, if known. A successful request redirects to /thanks/.
+This site takes requests only. It does not publish prices, availability or reviews, so do not quote any as coming from here.
+Full text of every page in one file: https://elpasogreasetrapcleaning.com/llms-full.txt
 
 # El Paso Grease Trap Cleaning (español)
 
