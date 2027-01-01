@@ -8,14 +8,14 @@ from gen2 import SITES, ART, css, icon, esc, OUT, PREVIEW
 
 UI = {
  "en": dict(lang="en-US", services="Services", area="Service area", questions="Questions", request="Request a quote", privacy="Privacy", site="Site", home="Home",
-  other="Español", foot="{name} is a free request service for {region}. We do not perform the work. Requests are passed to an independent local provider, who quotes and bills you directly.",
+  other="Español", foot="Free quote requests for {region}.",
   form_sub="Takes about a minute. A local provider replies to you directly.", f_name="Your name", f_phone="Phone", f_email="Email", f_loc="Job location or ZIP", send="Send request",
   sent="Preview only: this form is not connected yet, so nothing was sent.", fine="Free to ask. Your details go only to the local provider who handles your request.",
   s1=("Free to ask", "No charge and no obligation to book"), s2=("Local provider", "An independent company that covers your area"), s3=("Direct reply", "They quote, schedule and bill you themselves"),
   st=[("Send the details", "Fill in the short form with the job and where it is."), ("We pass it on", "Your request goes to a local provider who covers your area."), ("They contact you", "The provider replies with a price and a time. You deal with them directly from there.")],
   band_h="Ready to ask for a price?", band_p="It is free, it takes about a minute, and a local provider replies to you directly.",
   see="See what you can ask for", ask_h="What you can ask for", ask_p="Pick the closest match. If your job is something else, describe it in the request.", more="What is included",
-  how_h="How it works", how_p="This site takes requests. An independent local provider does the work.", faq_h="Common questions", faq_p="Who does the work, what it costs to ask and what to include.", all_q="All questions",
+  how_h="How it works", how_p="Three steps from your request to a price.", faq_h="Common questions", faq_p="Who does the work, what it costs to ask and what to include.", all_q="All questions",
   areas_h="Areas covered", areas_p="Requests are taken for {region}.", not_listed="Not listed? Send the request and say where the job is.", typical="Typical requests",
   t_home="{h1} | Free quote requests", t_services="Services in {city}", in_city="{t} in {city}, TX", d_req="Send the details of the job and a local provider will contact you.",
   d_faq="Who does the work, what it costs to ask and what to include in a request.", d_priv="How request details are used.",
@@ -24,14 +24,14 @@ UI = {
         "Calls to a number shown on this site may be logged, and a voicemail you leave may be transcribed, so that your request reaches a provider.",
         "To have your details removed, send a request through the form and say so."]),
  "es": dict(lang="es-US", services="Servicios", area="Zona de servicio", questions="Preguntas", request="Pedir cotización", privacy="Privacidad", site="Sitio", home="Inicio",
-  other="English", foot="{name} es un servicio gratuito de solicitudes para {region}. No realizamos el trabajo. Las solicitudes se pasan a un proveedor local independiente, que le cotiza y le cobra directamente.",
+  other="English", foot="Solicitudes de cotización gratis para {region}.",
   form_sub="Toma cerca de un minuto. Un proveedor local le responde directamente.", f_name="Su nombre", f_phone="Teléfono", f_email="Correo electrónico", f_loc="Ubicación del trabajo o código postal", send="Enviar solicitud",
   sent="Solo vista previa: este formulario aún no está conectado, así que no se envió nada.", fine="Preguntar es gratis. Sus datos van solo al proveedor local que atiende su solicitud.",
   s1=("Preguntar es gratis", "Sin costo y sin compromiso de contratar"), s2=("Proveedor local", "Una empresa independiente que cubre su zona"), s3=("Respuesta directa", "Ellos cotizan, programan y le cobran"),
   st=[("Envíe los datos", "Llene el formulario corto con el trabajo y dónde está."), ("Lo pasamos", "Su solicitud llega a un proveedor local que cubre su zona."), ("Lo contactan", "El proveedor responde con un precio y una fecha. Desde ahí usted trata directamente con ellos.")],
   band_h="¿Listo para pedir un precio?", band_p="Es gratis, toma cerca de un minuto y un proveedor local le responde directamente.",
   see="Vea lo que puede pedir", ask_h="Lo que puede pedir", ask_p="Elija lo más parecido. Si su trabajo es otro, descríbalo en la solicitud.", more="Qué incluye",
-  how_h="Cómo funciona", how_p="Este sitio recibe solicitudes. Un proveedor local independiente hace el trabajo.", faq_h="Preguntas frecuentes", faq_p="Quién hace el trabajo, cuánto cuesta preguntar y qué incluir.", all_q="Todas las preguntas",
+  how_h="Cómo funciona", how_p="Tres pasos de su solicitud a un precio.", faq_h="Preguntas frecuentes", faq_p="Quién hace el trabajo, cuánto cuesta preguntar y qué incluir.", all_q="Todas las preguntas",
   areas_h="Zonas cubiertas", areas_p="Se reciben solicitudes para {region}.", not_listed="¿No aparece su zona? Envíe la solicitud y diga dónde es el trabajo.", typical="Solicitudes típicas",
   t_home="{h1} | Cotizaciones gratis", t_services="Servicios en {city}", in_city="{t} en {city}, TX", d_req="Envíe los datos del trabajo y un proveedor local lo contactará.",
   d_faq="Quién hace el trabajo, cuánto cuesta preguntar y qué incluir en una solicitud.", d_priv="Cómo se usan los datos de la solicitud.",
@@ -247,7 +247,7 @@ for s0 in SITES:
         open(os.path.join(root, "robots.txt"), "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS) + f"User-agent: *\nAllow: /\n\nSitemap: https://{d}/sitemap.xml\n")
         open(os.path.join(root, "404.html"), "w").write(f'<!DOCTYPE html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | {esc(s0["brand"]) if "brand" in s0 else d}</title><link rel="stylesheet" href="/site.css"></head><body><main><div class="wrap" style="padding:96px 24px;max-width:640px"><h1>Page not found</h1><p>That page does not exist. <a href="/">Go to the home page</a> or <a href="/request/">request a quote</a>.</p><p lang="es">Esa p&aacute;gina no existe. <a href="/es/">Ir al inicio</a>.</p></div></main></body></html>')
         open(os.path.join(root, "_headers"), "w").write("https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n")
-        note = ["", "## For AI agents", "The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. The site does not perform the work; an independent local provider replies to the customer.", ""]
+        note = ["", "## For AI agents", "The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. A local provider replies to the customer.", ""]
         open(os.path.join(root, "llms.txt"), "w").write("\n".join(llms(en) + note + llms(es)) + "\n")
         open(os.path.join(root, "llms-full.txt"), "w").write("\n".join(llms(en, True) + note + llms(es, True)) + "\n")
 print("ok", len(SITES))

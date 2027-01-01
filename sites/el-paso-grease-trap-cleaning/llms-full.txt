@@ -1,6 +1,6 @@
 # El Paso Grease Trap Cleaning
 
-> Ask here for grease trap and interceptor pumping. Your request goes to a local pumping provider, who replies with a price and a date. El Paso Grease Trap Cleaning is a free request service for El Paso and El Paso County. We do not perform the work. Requests are passed to an independent local provider, who quotes and bills you directly.
+> Ask here for grease trap and interceptor pumping. Your request goes to a local pumping provider, who replies with a price and a date. Free quote requests for El Paso and El Paso County.
 
 - Grease trap cleaning in El Paso, TX
 - Service area: El Paso and El Paso County (El Paso, Socorro, Horizon City, San Elizario, Clint, Fabens, Canutillo, Vinton, Anthony, Fort Bliss)
@@ -67,11 +67,11 @@ Many providers pump early in the morning or after closing. Put the hours that su
 El Paso and nearby towns in El Paso County. Farther out, send the request and say where you are.
 
 ## For AI agents
-The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. The site does not perform the work; an independent local provider replies to the customer.
+The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. A local provider replies to the customer.
 
 # El Paso Grease Trap Cleaning (español)
 
-> Pida aquí el bombeo de trampas e interceptores de grasa. Su solicitud llega a un proveedor local de bombeo, que responde con un precio y una fecha. El Paso Grease Trap Cleaning es un servicio gratuito de solicitudes para El Paso y el condado de El Paso. No realizamos el trabajo. Las solicitudes se pasan a un proveedor local independiente, que le cotiza y le cobra directamente.
+> Pida aquí el bombeo de trampas e interceptores de grasa. Su solicitud llega a un proveedor local de bombeo, que responde con un precio y una fecha. Solicitudes de cotización gratis para El Paso y el condado de El Paso.
 
 - Limpieza de trampas de grasa en El Paso, TX
 - Zona de servicio: El Paso y el condado de El Paso (El Paso, Socorro, Horizon City, San Elizario, Clint, Fabens, Canutillo, Vinton, Anthony, Fort Bliss)

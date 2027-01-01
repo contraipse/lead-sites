@@ -1,6 +1,6 @@
 # McAllen Dryer Vent Cleaning
 
-> A dryer that needs two cycles is usually a vent packed with lint. Tell us about your home and a local vent cleaning provider will reply with a price and a time. McAllen Dryer Vent Cleaning is a free request service for McAllen, Edinburg, Mission and the rest of Hidalgo County. We do not perform the work. Requests are passed to an independent local provider, who quotes and bills you directly.
+> A dryer that needs two cycles is usually a vent packed with lint. Tell us about your home and a local vent cleaning provider will reply with a price and a time. Free quote requests for McAllen, Edinburg, Mission and the rest of Hidalgo County.
 
 - Dryer vent cleaning in McAllen, TX
 - Service area: McAllen, Edinburg, Mission and the rest of Hidalgo County (McAllen, Edinburg, Mission, Pharr, San Juan, Alamo, Weslaco, Donna, Hidalgo, Palmhurst)
@@ -67,11 +67,11 @@ It depends on the length of the run and how the vent is reached. The provider wi
 McAllen, Edinburg, Mission, Pharr and nearby towns in Hidalgo County. Farther out, send the request and say where you are.
 
 ## For AI agents
-The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. The site does not perform the work; an independent local provider replies to the customer.
+The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. A local provider replies to the customer.
 
 # McAllen Dryer Vent Cleaning (español)
 
-> Una secadora que necesita dos ciclos casi siempre tiene el ducto lleno de pelusa. Cuéntenos de su casa y un proveedor local de limpieza de ductos le responderá con un precio y una fecha. McAllen Dryer Vent Cleaning es un servicio gratuito de solicitudes para McAllen, Edinburg, Mission y el resto del condado de Hidalgo. No realizamos el trabajo. Las solicitudes se pasan a un proveedor local independiente, que le cotiza y le cobra directamente.
+> Una secadora que necesita dos ciclos casi siempre tiene el ducto lleno de pelusa. Cuéntenos de su casa y un proveedor local de limpieza de ductos le responderá con un precio y una fecha. Solicitudes de cotización gratis para McAllen, Edinburg, Mission y el resto del condado de Hidalgo.
 
 - Limpieza de ductos de secadora en McAllen, TX
 - Zona de servicio: McAllen, Edinburg, Mission y el resto del condado de Hidalgo (McAllen, Edinburg, Mission, Pharr, San Juan, Alamo, Weslaco, Donna, Hidalgo, Palmhurst)
