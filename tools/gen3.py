@@ -178,6 +178,13 @@ def build_lang(s):
     psrc = s["photo"] if s["photo"].startswith("http") or not PREVIEW else ("../" if s["prefix"] else "") + s["photo"]
     if not s["photo"].startswith("http") and not PREVIEW: psrc = "/" + s["photo"]
     photo = f'<figure class="photo"><img src="{psrc}" alt="{esc(PHOTO[s["slug"]][1 if s["lang"] == "en" else 2])}" loading="lazy" width="1600" height="1067"></figure>'
+    def fig(kind):
+        if kind not in s.get("extra", {}): return ""
+        src = s["extra"][kind]; src = ("../" if s["prefix"] else "") + src if PREVIEW else "/" + src
+        return f'<figure class="photo"><img src="{src}" alt="{esc(EXTRA[s["slug"]][kind][1 if s["lang"] == "en" else 2])}" loading="lazy"></figure>'
+    area_photo = fig("area") or photo
+    rest = [x for x in ((photo if fig("area") else ""), fig("work")) if x]
+    gallery = f'<div class="gallery g{len(rest)}">' + "".join(rest) + "</div>" if rest else ""
     def svc_ld(sl, t, p, items):
         return {"@type": "Service", "@id": f"{base}{pre}/services/{sl}/#service", "name": u["in_city"].format(t=t, city=s["city"]), "serviceType": t, "description": p, "url": f"{base}{pre}/services/{sl}/", "inLanguage": u["lang"],
                 "areaServed": [{"@type": "City", "name": a + (", NM" if a in ("Santa Teresa", "Sunland Park") else ", TX")} for a in s["areas"]],
@@ -189,9 +196,9 @@ def build_lang(s):
             f'<div class="cta"><a class="btn ghost" href="{{{{services/}}}}">{u["see"]}</a></div></div>{form(s)}</div></section>{strip}'
             f'<section class="blk"><div class="wrap"><div class="sechead"><h2>{u["ask_h"]}</h2><p>{u["ask_p"]}</p></div>{cards}</div></section>'
             f'<section class="blk alt"><div class="wrap split"><div><h2>{esc(s["signs_title"])}</h2><p class="muted" style="margin-top:14px">{esc(s["signs_intro"])}</p>{signs}</div><div class="art">{ART[s["art"]]}</div></div></section>'
-            f'<section class="blk"><div class="wrap"><div class="sechead"><h2>{u["how_h"]}</h2><p>{u["how_p"]}</p></div>{steps}</div></section>'
+            f'<section class="blk"><div class="wrap"><div class="sechead"><h2>{u["how_h"]}</h2><p>{u["how_p"]}</p></div>{steps}{gallery}</div></section>'
             f'<section class="blk alt"><div class="wrap split" style="align-items:start"><div><h2>{u["faq_h"]}</h2><p class="muted" style="margin-top:14px">{u["faq_p"]}</p><p style="margin-top:22px"><a class="btn ghost" href="{{{{faq/}}}}">{u["all_q"]}</a></p></div>{faqs(s["faq"][:4])}</div></section>'
-            f'<section class="blk"><div class="wrap split"><div><div class="sechead" style="margin-bottom:28px"><h2>{u["areas_h"]}</h2><p>{areas_p}</p></div>{chips}</div>{photo}</div></section>{band}')
+            f'<section class="blk"><div class="wrap split"><div><div class="sechead" style="margin-bottom:28px"><h2>{u["areas_h"]}</h2><p>{areas_p}</p></div>{chips}</div>{area_photo}</div></section>{band}')
     page(s, "/", u["t_home"].format(h1=s["h1"]), s["lead"][:155], home, [svc_ld(sl, t, p, it) for sl, t, _, p, it in s["services"]] + [faq_ld(s["faq"][:4])])
     page(s, "/services/", f'{u["services"]} | {s["h1"]}', ", ".join(t for _, t, _, _, _ in s["services"]) + ".",
          head(u["services"], esc(u["t_services"].format(city=s["city"])), u["ask_p"]) + f'<section class="blk"><div class="wrap">{cards}</div></section>{band}')
@@ -223,13 +230,26 @@ PHOTO = {  # Unsplash free-licence photos (unsplash.com/license), no identifiabl
  "mcallen-dryer-vent-cleaning": ("1646592474094-342fbc28736c", "Laundry room with a washer and dryer", "Cuarto de lavado con lavadora y secadora"),
 }
 IMGDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "img")
+EXTRA = {  # more Unsplash free-licence photos, self-hosted: kind -> (unsplash id, en alt, es alt)
+ "el-paso-forklift-repair": {"area": ("1621483074668-8b3df8586ec3", "Downtown El Paso seen from a hillside", "El centro de El Paso visto desde una loma"),
+                             "work": ("1628222274353-0f7c1adf8d21", "Mechanic's hands working on an engine", "Manos de un mecánico trabajando en un motor")},
+ "el-paso-grease-trap-cleaning": {"area": ("1654225750669-5b914cad1cf5", "El Paso with the Franklin Mountains behind it", "El Paso con las montañas Franklin al fondo")},
+ "mcallen-dryer-vent-cleaning": {"work": ("1625148230889-8195e85aae6b", "Technician with a tool belt and ladder", "Técnico con cinturón de herramientas y escalera")},
+}
+def extra_src(slug, root):
+    out = {}
+    for kind in EXTRA.get(slug, {}):
+        local = os.path.join(IMGDIR, f"{slug}-{kind}.jpg")
+        if os.path.exists(local):
+            os.makedirs(os.path.join(root, "img"), exist_ok=True); shutil.copy(local, os.path.join(root, "img", kind + ".jpg")); out[kind] = f"img/{kind}.jpg"
+    return out
 def photo_src(slug, root):
     local = os.path.join(IMGDIR, slug + ".jpg")
     if os.path.exists(local):
         os.makedirs(os.path.join(root, "img"), exist_ok=True); shutil.copy(local, os.path.join(root, "img", "photo.jpg")); return "img/photo.jpg"
     return f"https://images.unsplash.com/photo-{PHOTO[slug][0]}?auto=format&fit=crop&w=1600&q=70"
 def extra_css(s, src):
-    base = ".photo{border-radius:var(--radius);overflow:hidden;margin:0}.photo img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}"
+    base = ".gallery{display:grid;gap:24px;margin-top:48px}.gallery.g2{grid-template-columns:1fr 1fr}.gallery .photo img{height:340px;min-height:0}@media(max-width:900px){.gallery.g2{grid-template-columns:1fr}.gallery .photo img{height:240px}}.photo{border-radius:var(--radius);overflow:hidden;margin:0}.photo img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}"
     if s["theme"] == "deep": return base + f".deep .hero{{background:linear-gradient(100deg,rgba(12,33,29,.960) 0%,rgba(12,33,29,.860) 45%,rgba(12,33,29,.550) 100%),url({src}) center/cover no-repeat #12332c}}"
     if s["theme"] == "shop": return base + f".shop .hero{{background:linear-gradient(100deg,rgba(15,15,15,.950) 0%,rgba(15,15,15,.820) 45%,rgba(15,15,15,.450) 100%),url({src}) center/cover no-repeat #141414}}"
     return base
@@ -238,7 +258,7 @@ for s0 in SITES:
     root = os.path.join(OUT, s0["slug"]); os.makedirs(root, exist_ok=True)
     src = photo_src(s0["slug"], root)
     open(os.path.join(root, "site.css"), "w").write(css(s0) + extra_css(s0, src))
-    s0 = dict(s0, photo=src)
+    s0 = dict(s0, photo=src, extra=extra_src(s0["slug"], root))
     en, es = localized(s0, "en"), localized(s0, "es")
     urls = build_lang(en) + build_lang(es)
     if not PREVIEW:
