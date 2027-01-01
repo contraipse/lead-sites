@@ -8,6 +8,7 @@ from gen2 import SITES, ART, css, icon, esc, OUT, PREVIEW
 
 UI = {
  "en": dict(lang="en-US", services="Services", area="Service area", questions="Questions", request="Request a quote", privacy="Privacy", site="Site", home="Home",
+  thanks_h="Request received", thanks_p="Thank you. A local provider will contact you with a price and a time. If it is urgent, send the form again with the best phone number to reach you.", thanks_back="Back to the home page",
   other="Español", foot="Free quote requests for {region}.",
   form_sub="Takes about a minute. A local provider replies to you directly.", f_name="Your name", f_phone="Phone", f_email="Email", f_loc="Job location or ZIP", send="Send request",
   sent="Preview only: this form is not connected yet, so nothing was sent.", fine="Free to ask. Your details go only to the local provider who handles your request.",
@@ -24,6 +25,7 @@ UI = {
         "Calls to a number shown on this site may be logged, and a voicemail you leave may be transcribed, so that your request reaches a provider.",
         "To have your details removed, send a request through the form and say so."]),
  "es": dict(lang="es-US", services="Servicios", area="Zona de servicio", questions="Preguntas", request="Pedir cotización", privacy="Privacidad", site="Sitio", home="Inicio",
+  thanks_h="Solicitud recibida", thanks_p="Gracias. Un proveedor local se comunicará con usted con un precio y una fecha. Si es urgente, envíe el formulario otra vez con el mejor teléfono para localizarle.", thanks_back="Volver al inicio",
   other="English", foot="Solicitudes de cotización gratis para {region}.",
   form_sub="Toma cerca de un minuto. Un proveedor local le responde directamente.", f_name="Su nombre", f_phone="Teléfono", f_email="Correo electrónico", f_loc="Ubicación del trabajo o código postal", send="Enviar solicitud",
   sent="Solo vista previa: este formulario aún no está conectado, así que no se envió nada.", fine="Preguntar es gratis. Sus datos van solo al proveedor local que atiende su solicitud.",
@@ -122,8 +124,8 @@ def form(s):
         if kind == "text": rows.append(f'<label>{esc(label)}<input name="{n}"></label>')
         elif kind == "textarea": rows.append(f'<label>{esc(label)}<textarea name="{n}"></textarea></label>')
         else: rows.append(f'<label>{esc(label)}<select name="{n}">' + "".join(f"<option>{esc(o)}</option>" for o in kind.split(":", 1)[1].split("|")) + "</select></label>")
-    return (f'<div class="card formcard" id="request"><h2>{esc(s["form_title"])}</h2><p>{u["form_sub"]}</p><form data-pending="true" method="post"><input type="hidden" name="language" value="{s["lang"]}">'
-            + "".join(rows) + f'<button class="btn" type="submit">{u["send"]}</button><p class="sent" role="status">{u["sent"]}</p><p class="fine">{u["fine"]}</p></form></div>')
+    return (f'<div class="card formcard" id="request"><h2>{esc(s["form_title"])}</h2><p>{u["form_sub"]}</p><form {'data-pending="true"' if PREVIEW else 'action="/api/request"'} method="post"><input type="hidden" name="language" value="{s["lang"]}"><input type="hidden" name="site" value="{s["slug"]}"><input name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;border:0;padding:0">'
+            + "".join(rows) + f'<button class="btn" type="submit">{u["send"]}</button>{f'<p class="sent" role="status">{u["sent"]}</p>' if PREVIEW else ""}<p class="fine">{u["fine"]}</p></form></div>')
 
 def h1_html(s):
     sep = " in " if s["lang"] == "en" else " en "
@@ -212,6 +214,7 @@ def build_lang(s):
     page(s, "/faq/", f'{u["questions"]} | {s["h1"]}', u["d_faq"], head(u["questions"], u["questions"]) + f'<section class="blk"><div class="wrap">{faqs(s["faq"])}</div></section>{band}', [faq_ld(s["faq"])])
     page(s, "/request/", f'{u["request"]} | {s["h1"]}', u["d_req"], head(u["request"], u["request"], s["lead"]) + f'<section class="blk"><div class="wrap split" style="align-items:start"><div><h2>{esc(s["signs_title"])}</h2>{signs}</div>{form(s)}</div></section>')
     page(s, "/privacy/", f'{u["privacy"]} | {s["name"]}', u["d_priv"], head(u["privacy"], u["privacy"]) + '<section class="blk"><div class="wrap prose">' + "".join(f"<p>{esc(x.format(name=s['name']))}</p>" for x in u["priv"]) + "</div></section>")
+    page(s, "/thanks/", f'{u["thanks_h"]} | {s["name"]}', u["thanks_h"], head(u["thanks_h"], u["thanks_h"]) + f'<section class="blk"><div class="wrap prose"><p>{esc(u["thanks_p"])}</p><p><a class="btn ghost" href="{{{{}}}}">{u["thanks_back"]}</a></p></div></section>')
     return [pre + x for x in ["/", "/services/", "/service-area/", "/faq/", "/request/"] + [f"/services/{sl}/" for sl, *_ in s["services"]]]
 
 def llms(s, full=False):
