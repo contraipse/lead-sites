@@ -236,7 +236,7 @@ EXTRA = {  # more Unsplash free-licence photos, self-hosted: kind -> (unsplash i
  "el-paso-grease-trap-cleaning": {"area": ("1654225750669-5b914cad1cf5", "El Paso with the Franklin Mountains behind it", "El Paso con las montañas Franklin al fondo"),
                                   "work": ("", "Vacuum hose pumping out an in-floor grease trap in a commercial kitchen", "Manguera de vacío bombeando una trampa de grasa en el piso de una cocina comercial")},  # supplied by the owner
  "mcallen-dryer-vent-cleaning": {"area": ("", "Aerial view of McAllen, Texas at sunset", "Vista aérea de McAllen, Texas al atardecer"),  # supplied by the owner
-                                 "work": ("1625148230889-8195e85aae6b", "Technician with a tool belt and ladder", "Técnico con cinturón de herramientas y escalera")},
+                                 "work": ("", "Technician fitting a dryer vent duct at an outside wall vent", "Técnico colocando el ducto de una secadora en la salida exterior")},
 }
 def extra_src(slug, root):
     out = {}
