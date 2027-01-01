@@ -14,6 +14,7 @@ export default {
     } catch (e) {
       console.log("send failed", e && e.code, e && e.message);
       if (!env.LEADS) return new Response("send failed", { status: 502 });
+      return new Response("stored, email failed: " + (e && (e.code || e.message)), { status: 200 });
     }
     return new Response("ok");
   },

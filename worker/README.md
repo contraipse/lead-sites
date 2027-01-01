@@ -1,0 +1,1 @@
+Deployed through the Cloudflare API as the Worker "lead-intake" (not by a build). Bindings set at deploy: EMAIL (send_email), LEADS (KV namespace lead-intake-requests), LEAD_TO and LEAD_FROM (plain text). After editing src/index.js, redeploy it the same way.
