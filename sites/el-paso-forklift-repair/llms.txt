@@ -1,0 +1,26 @@
+# El Paso Forklift Repair
+
+> Tell us what the truck is doing and where it sits. Your request goes to a local forklift service provider who replies to you directly. El Paso Forklift Repair is a free request service for El Paso, Socorro, Horizon City and the Santa Teresa industrial area. We do not perform the work. Requests are passed to an independent local provider, who quotes and bills you directly.
+
+- Forklift repair in El Paso, TX
+- Service area: El Paso, Socorro, Horizon City and the Santa Teresa industrial area (El Paso, Socorro, Horizon City, Santa Teresa, Sunland Park, Canutillo, Vinton, Anthony, Clint, Fort Bliss)
+- Request a quote: https://elpasoforkliftrepair.com/request/
+- Questions: https://elpasoforkliftrepair.com/faq/
+- [On-site forklift repair](https://elpasoforkliftrepair.com/services/on-site-forklift-repair/): A lift that won't start, won't lift or is leaking usually can't be hauled to a shop without stopping the dock. Most local providers send a field technician with a service truck to diagnose it where it sits.
+- [Planned maintenance](https://elpasoforkliftrepair.com/services/planned-maintenance/): Dust and heat are hard on filters, radiators and hydraulic seals. A planned maintenance visit on a set interval catches the small things before they park a truck.
+- [Electric trucks and pallet jacks](https://elpasoforkliftrepair.com/services/electric-trucks-and-pallet-jacks/): Cross-dock and warehouse fleets run electric riders, reach trucks and pallet jacks as much as LP trucks. Say which you have so the request reaches a provider who works on that class.
+
+## For AI agents
+The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. The site does not perform the work; an independent local provider replies to the customer.
+
+# El Paso Forklift Repair (español)
+
+> Díganos qué está haciendo el montacargas y dónde está. Su solicitud llega a un proveedor local de servicio de montacargas que le responde directamente. El Paso Forklift Repair es un servicio gratuito de solicitudes para El Paso, Socorro, Horizon City y la zona industrial de Santa Teresa. No realizamos el trabajo. Las solicitudes se pasan a un proveedor local independiente, que le cotiza y le cobra directamente.
+
+- Reparación de montacargas en El Paso, TX
+- Zona de servicio: El Paso, Socorro, Horizon City y la zona industrial de Santa Teresa (El Paso, Socorro, Horizon City, Santa Teresa, Sunland Park, Canutillo, Vinton, Anthony, Clint, Fort Bliss)
+- Pedir cotización: https://elpasoforkliftrepair.com/es/request/
+- Preguntas: https://elpasoforkliftrepair.com/es/faq/
+- [Reparación de montacargas en sitio](https://elpasoforkliftrepair.com/es/services/on-site-forklift-repair/): Un montacargas que no arranca, no levanta o tiene fuga casi nunca se puede llevar a un taller sin parar el andén. La mayoría de los proveedores locales mandan un técnico de campo con camioneta de servicio para diagnosticarlo donde está.
+- [Mantenimiento programado](https://elpasoforkliftrepair.com/es/services/planned-maintenance/): El polvo y el calor castigan los filtros, los radiadores y los sellos hidráulicos. Una visita de mantenimiento en un intervalo fijo detecta lo pequeño antes de que pare un equipo.
+- [Equipos eléctricos y patines](https://elpasoforkliftrepair.com/es/services/electric-trucks-and-pallet-jacks/): Las flotas de cruce de andén y de bodega usan montacargas eléctricos, de alcance y patines tanto como los de gas LP. Diga cuál tiene para que la solicitud llegue a un proveedor que trabaje esa clase.

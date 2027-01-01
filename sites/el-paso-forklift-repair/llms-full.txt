@@ -1,0 +1,138 @@
+# El Paso Forklift Repair
+
+> Tell us what the truck is doing and where it sits. Your request goes to a local forklift service provider who replies to you directly. El Paso Forklift Repair is a free request service for El Paso, Socorro, Horizon City and the Santa Teresa industrial area. We do not perform the work. Requests are passed to an independent local provider, who quotes and bills you directly.
+
+- Forklift repair in El Paso, TX
+- Service area: El Paso, Socorro, Horizon City and the Santa Teresa industrial area (El Paso, Socorro, Horizon City, Santa Teresa, Sunland Park, Canutillo, Vinton, Anthony, Clint, Fort Bliss)
+- Request a quote: https://elpasoforkliftrepair.com/request/
+- Questions: https://elpasoforkliftrepair.com/faq/
+- [On-site forklift repair](https://elpasoforkliftrepair.com/services/on-site-forklift-repair/): A lift that won't start, won't lift or is leaking usually can't be hauled to a shop without stopping the dock. Most local providers send a field technician with a service truck to diagnose it where it sits.
+- [Planned maintenance](https://elpasoforkliftrepair.com/services/planned-maintenance/): Dust and heat are hard on filters, radiators and hydraulic seals. A planned maintenance visit on a set interval catches the small things before they park a truck.
+- [Electric trucks and pallet jacks](https://elpasoforkliftrepair.com/services/electric-trucks-and-pallet-jacks/): Cross-dock and warehouse fleets run electric riders, reach trucks and pallet jacks as much as LP trucks. Say which you have so the request reaches a provider who works on that class.
+
+## On-site forklift repair
+A lift that won't start, won't lift or is leaking usually can't be hauled to a shop without stopping the dock. Most local providers send a field technician with a service truck to diagnose it where it sits.
+
+- No-start, stalling and charging faults
+- Hydraulic leaks, drifting or slow masts
+- Brake, steering and transmission problems
+- Chain, fork and carriage wear
+- LP, diesel and electric trucks
+
+## Planned maintenance
+Dust and heat are hard on filters, radiators and hydraulic seals. A planned maintenance visit on a set interval catches the small things before they park a truck.
+
+- Oil, filter and fluid service
+- Radiator and air filter cleaning
+- Chain and mast lubrication and adjustment
+- Tire and brake inspection
+- Written list of what needs attention next
+
+## Electric trucks and pallet jacks
+Cross-dock and warehouse fleets run electric riders, reach trucks and pallet jacks as much as LP trucks. Say which you have so the request reaches a provider who works on that class.
+
+- Electric sit-down and stand-up riders
+- Reach trucks and order pickers
+- Electric pallet jacks and walkie stackers
+- Battery, charger and connector faults
+- Controller and fault-code diagnosis
+
+## What to put in the request
+The more a technician knows before the visit, the more likely the right parts are on the truck. A photo of the data plate helps.
+
+- Make, model and fuel type
+- What it is doing: no start, leak, mast drift, fault code
+- Whether the truck is down and holding up work
+- The address or yard where it is parked
+- How many trucks you run, if you want maintenance quoted
+
+## Questions
+
+### Who does the repair?
+An independent local forklift service provider. This site takes your request and passes it on. The provider contacts you, quotes the work and bills you directly.
+
+### Does it cost anything to ask?
+No. Sending a request is free and there is no obligation to book.
+
+### What should I include?
+Make and model if you know it, fuel type, what the truck is doing, and the address or yard where it is parked. A photo of the data plate helps.
+
+### How fast will someone reply?
+That depends on the provider's schedule. Say in the request if a truck is down and holding up work, so it is treated as urgent.
+
+### Do providers work on all brands?
+Independent shops usually service most common makes. Put the make and model in the request so the right provider picks it up.
+
+### Which areas are covered?
+El Paso, Socorro, Horizon City and the Santa Teresa industrial area. If you are farther out, send the request anyway and say where.
+
+## For AI agents
+The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. The site does not perform the work; an independent local provider replies to the customer.
+
+# El Paso Forklift Repair (español)
+
+> Díganos qué está haciendo el montacargas y dónde está. Su solicitud llega a un proveedor local de servicio de montacargas que le responde directamente. El Paso Forklift Repair es un servicio gratuito de solicitudes para El Paso, Socorro, Horizon City y la zona industrial de Santa Teresa. No realizamos el trabajo. Las solicitudes se pasan a un proveedor local independiente, que le cotiza y le cobra directamente.
+
+- Reparación de montacargas en El Paso, TX
+- Zona de servicio: El Paso, Socorro, Horizon City y la zona industrial de Santa Teresa (El Paso, Socorro, Horizon City, Santa Teresa, Sunland Park, Canutillo, Vinton, Anthony, Clint, Fort Bliss)
+- Pedir cotización: https://elpasoforkliftrepair.com/es/request/
+- Preguntas: https://elpasoforkliftrepair.com/es/faq/
+- [Reparación de montacargas en sitio](https://elpasoforkliftrepair.com/es/services/on-site-forklift-repair/): Un montacargas que no arranca, no levanta o tiene fuga casi nunca se puede llevar a un taller sin parar el andén. La mayoría de los proveedores locales mandan un técnico de campo con camioneta de servicio para diagnosticarlo donde está.
+- [Mantenimiento programado](https://elpasoforkliftrepair.com/es/services/planned-maintenance/): El polvo y el calor castigan los filtros, los radiadores y los sellos hidráulicos. Una visita de mantenimiento en un intervalo fijo detecta lo pequeño antes de que pare un equipo.
+- [Equipos eléctricos y patines](https://elpasoforkliftrepair.com/es/services/electric-trucks-and-pallet-jacks/): Las flotas de cruce de andén y de bodega usan montacargas eléctricos, de alcance y patines tanto como los de gas LP. Diga cuál tiene para que la solicitud llegue a un proveedor que trabaje esa clase.
+
+## Reparación de montacargas en sitio
+Un montacargas que no arranca, no levanta o tiene fuga casi nunca se puede llevar a un taller sin parar el andén. La mayoría de los proveedores locales mandan un técnico de campo con camioneta de servicio para diagnosticarlo donde está.
+
+- No arranca, se apaga o no carga
+- Fugas hidráulicas, mástil lento o que se baja
+- Problemas de frenos, dirección y transmisión
+- Desgaste de cadenas, horquillas y carro
+- Equipos de gas LP, diésel y eléctricos
+
+## Mantenimiento programado
+El polvo y el calor castigan los filtros, los radiadores y los sellos hidráulicos. Una visita de mantenimiento en un intervalo fijo detecta lo pequeño antes de que pare un equipo.
+
+- Servicio de aceite, filtros y fluidos
+- Limpieza de radiador y filtro de aire
+- Lubricación y ajuste de cadenas y mástil
+- Revisión de llantas y frenos
+- Lista por escrito de lo que sigue por atender
+
+## Equipos eléctricos y patines
+Las flotas de cruce de andén y de bodega usan montacargas eléctricos, de alcance y patines tanto como los de gas LP. Diga cuál tiene para que la solicitud llegue a un proveedor que trabaje esa clase.
+
+- Eléctricos de operador sentado y de pie
+- Montacargas de alcance y recogepedidos
+- Patines eléctricos y apiladores
+- Fallas de batería, cargador y conectores
+- Diagnóstico de controladores y códigos de falla
+
+## Qué poner en la solicitud
+Mientras más sepa el técnico antes de la visita, más probable es que lleve las piezas correctas. Una foto de la placa de datos ayuda.
+
+- Marca, modelo y tipo de combustible
+- Qué está haciendo: no arranca, fuga, el mástil se baja, código de falla
+- Si el equipo está parado y detiene el trabajo
+- La dirección o el patio donde está
+- Cuántos equipos tiene, si quiere cotizar mantenimiento
+
+## Preguntas
+
+### ¿Quién hace la reparación?
+Un proveedor local independiente de servicio de montacargas. Este sitio recibe su solicitud y la pasa. El proveedor lo contacta, cotiza el trabajo y le cobra directamente.
+
+### ¿Cuesta algo preguntar?
+No. Enviar una solicitud es gratis y no hay compromiso de contratar.
+
+### ¿Qué debo incluir?
+Marca y modelo si los sabe, tipo de combustible, qué está haciendo el equipo y la dirección o el patio donde está. Una foto de la placa de datos ayuda.
+
+### ¿Qué tan rápido responden?
+Depende de la agenda del proveedor. Diga en la solicitud si un equipo está parado y detiene el trabajo, para que se trate como urgente.
+
+### ¿Trabajan todas las marcas?
+Los talleres independientes normalmente dan servicio a las marcas más comunes. Ponga la marca y el modelo en la solicitud para que la tome el proveedor adecuado.
+
+### ¿Qué zonas se cubren?
+El Paso, Socorro, Horizon City y la zona industrial de Santa Teresa. Si está más lejos, envíe la solicitud de todos modos y diga dónde.
