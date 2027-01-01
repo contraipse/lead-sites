@@ -1,2 +1,16 @@
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
+
+/thanks/*
+  X-Robots-Tag: noindex
+
+/es/thanks/*
+  X-Robots-Tag: noindex
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/img/*
+  Cache-Control: public, max-age=2592000

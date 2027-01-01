@@ -4,7 +4,7 @@ Design, data and drawings come from gen2.py; Spanish text is in ES below.
 No company, address, phone, reviews, licence or crew is invented anywhere."""
 import os, sys, json, re, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen2 import SITES, ART, css, icon, esc, OUT, PREVIEW
+from gen2 import SITES, ART, THEMES, css, icon, esc, OUT, PREVIEW
 
 UI = {
  "en": dict(lang="en-US", services="Services", area="Service area", questions="Questions", request="Request a quote", privacy="Privacy", site="Site", home="Home",
@@ -18,8 +18,8 @@ UI = {
   see="See what you can ask for", ask_h="What you can ask for", ask_p="Pick the closest match. If your job is something else, describe it in the request.", more="What is included",
   how_h="How it works", how_p="Three steps from your request to a price.", faq_h="Common questions", faq_p="Who does the work, what it costs to ask and what to include.", all_q="All questions",
   areas_h="Areas covered", areas_p="Requests are taken for {region}.", not_listed="Not listed? Send the request and say where the job is.", typical="Typical requests",
-  t_home="{h1} | Free quote requests", t_services="Services in {city}", in_city="{t} in {city}, TX", d_req="Send the details of the job and a local provider will contact you.",
-  d_faq="Who does the work, what it costs to ask and what to include in a request.", d_priv="How request details are used.",
+  t_home="{h1} | Free quote requests", t_services="Services in {city}", in_city="{t} in {city}, TX", d_req="Send the details of the job. A local provider will contact you with a price and a time. Free to ask, no obligation.",
+  d_faq="Who does the work, what it costs to ask and what to include in a request.", d_priv="What this site collects when you send a request, who receives it and how to ask for it to be deleted.",
   priv=["{name} collects the details you enter in the request form: your name, phone, email, job location and job description.",
         "We use them for one purpose: to pass your request to an independent local provider who can quote the work. We do not sell your details to anyone else.",
         "Calls to a number shown on this site may be logged, and a voicemail you leave may be transcribed, so that your request reaches a provider.",
@@ -35,8 +35,8 @@ UI = {
   see="Vea lo que puede pedir", ask_h="Lo que puede pedir", ask_p="Elija lo más parecido. Si su trabajo es otro, descríbalo en la solicitud.", more="Qué incluye",
   how_h="Cómo funciona", how_p="Tres pasos de su solicitud a un precio.", faq_h="Preguntas frecuentes", faq_p="Quién hace el trabajo, cuánto cuesta preguntar y qué incluir.", all_q="Todas las preguntas",
   areas_h="Zonas cubiertas", areas_p="Se reciben solicitudes para {region}.", not_listed="¿No aparece su zona? Envíe la solicitud y diga dónde es el trabajo.", typical="Solicitudes típicas",
-  t_home="{h1} | Cotizaciones gratis", t_services="Servicios en {city}", in_city="{t} en {city}, TX", d_req="Envíe los datos del trabajo y un proveedor local lo contactará.",
-  d_faq="Quién hace el trabajo, cuánto cuesta preguntar y qué incluir en una solicitud.", d_priv="Cómo se usan los datos de la solicitud.",
+  t_home="{h1} | Cotizaciones gratis", t_services="Servicios en {city}", in_city="{t} en {city}, TX", d_req="Envíe los datos del trabajo. Un proveedor local le responderá con un precio y una fecha. Preguntar es gratis, sin compromiso.",
+  d_faq="Quién hace el trabajo, cuánto cuesta preguntar y qué incluir en una solicitud.", d_priv="Qué datos recoge este sitio cuando envía una solicitud, quién los recibe y cómo pedir que se borren.",
   priv=["{name} recopila los datos que usted escribe en el formulario: su nombre, teléfono, correo electrónico, ubicación y descripción del trabajo.",
         "Los usamos con un solo fin: pasar su solicitud a un proveedor local independiente que pueda cotizar el trabajo. No vendemos sus datos a nadie más.",
         "Las llamadas a un número que aparezca en este sitio pueden registrarse, y un mensaje de voz puede transcribirse, para que su solicitud llegue a un proveedor.",
@@ -121,6 +121,7 @@ def form(s):
             f'<div class="two"><label>{u["f_email"]}<input name="email" type="email" autocomplete="email"></label><label>{u["f_loc"]}<input name="location" required></label></div>']
     for i, (label, kind) in enumerate(s["fields"]):
         n = f"detail_{i + 1}"
+        rows.append(f'<input type="hidden" name="label_{i + 1}" value="{esc(label)}">')
         if kind == "text": rows.append(f'<label>{esc(label)}<input name="{n}"></label>')
         elif kind == "textarea": rows.append(f'<label>{esc(label)}<textarea name="{n}"></textarea></label>')
         else: rows.append(f'<label>{esc(label)}<select name="{n}">' + "".join(f"<option>{esc(o)}</option>" for o in kind.split(":", 1)[1].split("|")) + "</select></label>")
@@ -142,6 +143,7 @@ def page(s, path, title, desc, body, ld=None):
     base = "https://" + s["domain"]
     other_prefix = "/es" if s["lang"] == "en" else ""
     head = (f'<link rel="canonical" href="{base}{full}"><link rel="alternate" hreflang="en" href="{base}{path}"><link rel="alternate" hreflang="es" href="{base}/es{path}"><link rel="alternate" hreflang="x-default" href="{base}{path}">'
+            + f'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="{THEMES[s["theme"]]["ink"]}"><meta property="og:type" content="website"><meta property="og:site_name" content="{esc(s["name"])}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{base}{full}"><meta property="og:image" content="{base}/img/photo.jpg"><meta property="og:locale" content="{"en_US" if s["lang"] == "en" else "es_US"}"><meta name="twitter:card" content="summary_large_image">'
             if not PREVIEW else '<meta name="robots" content="noindex">')
     cssref = ("../" * depth + "site.css") if PREVIEW else "/site.css"
     foot = u["foot"].format(name=s["name"], region=s["region"])
@@ -179,11 +181,11 @@ def build_lang(s):
     areas_p = esc(u["areas_p"].format(region=s["region"]))
     psrc = s["photo"] if s["photo"].startswith("http") or not PREVIEW else ("../" if s["prefix"] else "") + s["photo"]
     if not s["photo"].startswith("http") and not PREVIEW: psrc = "/" + s["photo"]
-    photo = f'<figure class="photo"><img src="{psrc}" alt="{esc(PHOTO[s["slug"]][1 if s["lang"] == "en" else 2])}" loading="lazy" width="1600" height="1067"></figure>'
+    photo = f'<figure class="photo"><img src="{psrc}" alt="{esc(PHOTO[s["slug"]][1 if s["lang"] == "en" else 2])}" loading="lazy" width="{s["dims"]["photo"][0]}" height="{s["dims"]["photo"][1]}"></figure>'
     def fig(kind):
         if kind not in s.get("extra", {}): return ""
         src = s["extra"][kind]; src = ("../" if s["prefix"] else "") + src if PREVIEW else "/" + src
-        return f'<figure class="photo"><img src="{src}" alt="{esc(EXTRA[s["slug"]][kind][1 if s["lang"] == "en" else 2])}" loading="lazy"></figure>'
+        return f'<figure class="photo"><img src="{src}" alt="{esc(EXTRA[s["slug"]][kind][1 if s["lang"] == "en" else 2])}" loading="lazy" width="{s["dims"][kind][0]}" height="{s["dims"][kind][1]}"></figure>'
     area_photo = fig("area") or photo
     rest = [x for x in ((photo if fig("area") else ""), fig("work")) if x]
     gallery = f'<div class="gallery g{len(rest)}">' + "".join(rest) + "</div>" if rest else ""
@@ -215,7 +217,7 @@ def build_lang(s):
     page(s, "/request/", f'{u["request"]} | {s["h1"]}', u["d_req"], head(u["request"], u["request"], s["lead"]) + f'<section class="blk"><div class="wrap split" style="align-items:start"><div><h2>{esc(s["signs_title"])}</h2>{signs}</div>{form(s)}</div></section>')
     page(s, "/privacy/", f'{u["privacy"]} | {s["name"]}', u["d_priv"], head(u["privacy"], u["privacy"]) + '<section class="blk"><div class="wrap prose">' + "".join(f"<p>{esc(x.format(name=s['name']))}</p>" for x in u["priv"]) + "</div></section>")
     page(s, "/thanks/", f'{u["thanks_h"]} | {s["name"]}', u["thanks_h"], head(u["thanks_h"], u["thanks_h"]) + f'<section class="blk"><div class="wrap prose"><p>{esc(u["thanks_p"])}</p><p><a class="btn ghost" href="{{{{}}}}">{u["thanks_back"]}</a></p></div></section>')
-    return [pre + x for x in ["/", "/services/", "/service-area/", "/faq/", "/request/"] + [f"/services/{sl}/" for sl, *_ in s["services"]]]
+    return [pre + x for x in ["/", "/services/", "/service-area/", "/faq/", "/request/", "/privacy/"] + [f"/services/{sl}/" for sl, *_ in s["services"]]]
 
 def llms(s, full=False):
     u = UI[s["lang"]]; base = "https://" + s["domain"] + s["prefix"]
@@ -254,7 +256,7 @@ def photo_src(slug, root):
         os.makedirs(os.path.join(root, "img"), exist_ok=True); shutil.copy(local, os.path.join(root, "img", "photo.jpg")); return "img/photo.jpg"
     return f"https://images.unsplash.com/photo-{PHOTO[slug][0]}?auto=format&fit=crop&w=1600&q=70"
 def extra_css(s, src):
-    base = ".gallery{display:grid;gap:24px;margin-top:48px}.gallery.g2{grid-template-columns:1fr 1fr}.gallery .photo img{height:340px;min-height:0}@media(max-width:900px){.gallery.g2{grid-template-columns:1fr}.gallery .photo img{height:240px}}.photo{border-radius:var(--radius);overflow:hidden;margin:0}.photo img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}"
+    base = "@media(max-width:900px){nav a[hreflang]{display:inline!important;font-size:.9rem}}@media(max-width:600px){.brand small{display:none}.brand{font-size:.95rem;line-height:1.15}.top .btn.sm{padding:8px 12px;font-size:.82rem;white-space:nowrap}}.gallery{display:grid;gap:24px;margin-top:48px}.gallery.g2{grid-template-columns:1fr 1fr}.gallery .photo img{height:340px;min-height:0}@media(max-width:900px){.gallery.g2{grid-template-columns:1fr}.gallery .photo img{height:240px}}.photo{border-radius:var(--radius);overflow:hidden;margin:0}.photo img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}"
     if s["theme"] == "deep": return base + f".deep .hero{{background:linear-gradient(100deg,rgba(12,33,29,.960) 0%,rgba(12,33,29,.860) 45%,rgba(12,33,29,.550) 100%),url({src}) center/cover no-repeat #12332c}}"
     if s["theme"] == "shop": return base + f".shop .hero{{background:linear-gradient(100deg,rgba(15,15,15,.950) 0%,rgba(15,15,15,.820) 45%,rgba(15,15,15,.450) 100%),url({src}) center/cover no-repeat #141414}}"
     if s["theme"] == "warm": return base + f".warm .hero{{background:linear-gradient(100deg,rgba(251,246,238,.960) 0%,rgba(251,246,238,.840) 42%,rgba(251,246,238,.300) 100%),url({src}) center/cover no-repeat #fbf6ee}}.warm .hero::after{{display:none}}"
@@ -265,6 +267,8 @@ for s0 in SITES:
     src = photo_src(s0["slug"], root)
     open(os.path.join(root, "site.css"), "w").write(css(s0) + extra_css(s0, src))
     s0 = dict(s0, photo=src, extra=extra_src(s0["slug"], root))
+    from PIL import Image as _I
+    s0["dims"] = {k: (_I.open(os.path.join(root, "img", k + ".jpg")).size if os.path.exists(os.path.join(root, "img", k + ".jpg")) else (1400, 933)) for k in ("photo", "area", "work")}
     en, es = localized(s0, "en"), localized(s0, "es")
     urls = build_lang(en) + build_lang(es)
     if not PREVIEW:
@@ -272,7 +276,9 @@ for s0 in SITES:
         open(os.path.join(root, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://{d}{x}</loc></url>" for x in urls) + "</urlset>")
         open(os.path.join(root, "robots.txt"), "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS) + f"User-agent: *\nAllow: /\n\nSitemap: https://{d}/sitemap.xml\n")
         open(os.path.join(root, "404.html"), "w").write(f'<!DOCTYPE html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | {esc(s0["brand"]) if "brand" in s0 else d}</title><link rel="stylesheet" href="/site.css"></head><body><main><div class="wrap" style="padding:96px 24px;max-width:640px"><h1>Page not found</h1><p>That page does not exist. <a href="/">Go to the home page</a> or <a href="/request/">request a quote</a>.</p><p lang="es">Esa p&aacute;gina no existe. <a href="/es/">Ir al inicio</a>.</p></div></main></body></html>')
-        open(os.path.join(root, "_headers"), "w").write("https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n")
+        open(os.path.join(root, "_headers"), "w").write("https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\n/thanks/*\n  X-Robots-Tag: noindex\n\n/es/thanks/*\n  X-Robots-Tag: noindex\n\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n/img/*\n  Cache-Control: public, max-age=2592000\n")
+        th = THEMES[s0["theme"]]
+        open(os.path.join(root, "favicon.svg"), "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{th["ink"]}"/><text x="32" y="44" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="34" fill="{th["accent"]}">{s0["name"][0]}</text></svg>')
         note = ["", "## For AI agents", "The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. A local provider replies to the customer.", ""]
         open(os.path.join(root, "llms.txt"), "w").write("\n".join(llms(en) + note + llms(es)) + "\n")
         open(os.path.join(root, "llms-full.txt"), "w").write("\n".join(llms(en, True) + note + llms(es, True)) + "\n")

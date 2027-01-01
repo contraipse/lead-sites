@@ -6,7 +6,8 @@ export default {
     if (request.method !== "POST" || request.headers.get("x-intake-key") !== KEY) return new Response("Not found", { status: 404 });
     let d;
     try { d = await request.json(); } catch { return new Response("Bad request", { status: 400 }); }
-    const lines = Object.keys(LABELS).filter((k) => d[k]).map((k) => `${LABELS[k]}: ${String(d[k]).replace(/\s+/g, " ").trim()}`);
+    const clean = (v) => String(v).replace(/\s+/g, " ").trim();
+    const lines = Object.keys(LABELS).filter((k) => d[k]).map((k) => `${(/^detail_/.test(k) && d[k.replace("detail", "label")]) ? clean(d[k.replace("detail", "label")]).slice(0, 80) : LABELS[k]}: ${clean(d[k])}`);
     const subject = `New request: ${d.site || d.host || "site"} (${String(d.name || "").slice(0, 60)})`;
     if (env.LEADS) { try { await env.LEADS.put(`${d.received || Date.now()}-${crypto.randomUUID()}`, JSON.stringify(d)); } catch (e) { console.log("kv failed", e && e.message); } }
     try {
