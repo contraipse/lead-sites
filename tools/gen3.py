@@ -254,6 +254,7 @@ def extra_css(s, src):
     base = ".gallery{display:grid;gap:24px;margin-top:48px}.gallery.g2{grid-template-columns:1fr 1fr}.gallery .photo img{height:340px;min-height:0}@media(max-width:900px){.gallery.g2{grid-template-columns:1fr}.gallery .photo img{height:240px}}.photo{border-radius:var(--radius);overflow:hidden;margin:0}.photo img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}"
     if s["theme"] == "deep": return base + f".deep .hero{{background:linear-gradient(100deg,rgba(12,33,29,.960) 0%,rgba(12,33,29,.860) 45%,rgba(12,33,29,.550) 100%),url({src}) center/cover no-repeat #12332c}}"
     if s["theme"] == "shop": return base + f".shop .hero{{background:linear-gradient(100deg,rgba(15,15,15,.950) 0%,rgba(15,15,15,.820) 45%,rgba(15,15,15,.450) 100%),url({src}) center/cover no-repeat #141414}}"
+    if s["theme"] == "warm": return base + f".warm .hero{{background:linear-gradient(100deg,rgba(251,246,238,.960) 0%,rgba(251,246,238,.840) 42%,rgba(251,246,238,.300) 100%),url({src}) center/cover no-repeat #fbf6ee}}.warm .hero::after{{display:none}}"
     return base
 BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot", "CCBot", "Amazonbot", "meta-externalagent"]
 for s0 in SITES:
