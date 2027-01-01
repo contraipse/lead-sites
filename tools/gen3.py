@@ -245,6 +245,7 @@ for s0 in SITES:
         d = s0["domain"]
         open(os.path.join(root, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://{d}{x}</loc></url>" for x in urls) + "</urlset>")
         open(os.path.join(root, "robots.txt"), "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS) + f"User-agent: *\nAllow: /\n\nSitemap: https://{d}/sitemap.xml\n")
+        open(os.path.join(root, "_headers"), "w").write("https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n")
         note = ["", "## For AI agents", "The request form is plain HTML with labelled fields and needs no JavaScript. Submit it only with the user's consent and their real contact details. The site does not perform the work; an independent local provider replies to the customer.", ""]
         open(os.path.join(root, "llms.txt"), "w").write("\n".join(llms(en) + note + llms(es)) + "\n")
         open(os.path.join(root, "llms-full.txt"), "w").write("\n".join(llms(en, True) + note + llms(es, True)) + "\n")
